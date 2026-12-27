@@ -1,0 +1,25 @@
+{
+  "name": "mcp-probe",
+  "version": "0.1.0",
+  "description": "Zero-dependency MCP server inspector, token-budget auditor, and pre-trust security linter CLI.",
+  "type": "module",
+  "bin": {
+    "mcp-probe": "./bin/mcp-probe.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cli",
+    "security",
+    "token-budget",
+    "linter",
+    "sarif"
+  ],
+  "license": "MIT"
+}
