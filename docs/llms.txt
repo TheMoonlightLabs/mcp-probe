@@ -1,0 +1,27 @@
+# mcp-probe
+
+> Zero-dependency Node.js 20+ CLI, GitHub Action, and browser playground to audit Model Context Protocol (MCP) servers for context-window token bloat, nested `inputSchema` prompt injections, destructive unannotated tools, and Shadow MCP configs.
+
+## Key Links
+- Live Playground: https://themoonlightlabs.github.io/mcp-probe/
+- GitHub Repository: https://github.com/TheMoonlightLabs/mcp-probe
+- Skill Spec: https://raw.githubusercontent.com/TheMoonlightLabs/mcp-probe/master/SKILL.md
+- GitHub Action: `uses: TheMoonlightLabs/mcp-probe@master`
+
+## Quickstart
+```bash
+# Inspect a stdio MCP server
+npx mcp-probe inspect npx -y @modelcontextprotocol/server-memory --budget 4000 --strict
+
+# Inspect a remote HTTP/SSE MCP server and emit SARIF 2.1.0 for GitHub Code Scanning
+npx mcp-probe inspect https://mcp.example.com/sse --budget 3000 --strict --sarif > mcp.sarif
+
+# Scan local Claude/Cursor/MCP configs for Shadow MCPs & hardcoded secrets
+npx mcp-probe config --strict
+```
+
+## Capabilities
+- **Token-Budget Audit**: Estimates context-window token cost per tool & total server footprint before connecting.
+- **Pre-Trust Security Linting**: Recursively inspects tool descriptions and nested `inputSchema` (`properties`, `items`, `title`, `default`) for prompt-injection phrases, system-role overrides, exfiltration directives, and unannotated destructive actions.
+- **Shadow MCP Scanner**: Audits `.mcp.json`, `.cursor/mcp.json`, and `claude_desktop_config.json` for unapproved remote endpoints and hardcoded credentials.
+- **CI Integration**: Native `--sarif` output and 1-line `action.yml` gate.

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="48" y="48" width="1104" height="534" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <rect x="88" y="96" width="210" height="38" rx="19" fill="#1f6feb" fill-opacity="0.2" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="193" y="121" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" fill="#58a6ff" text-anchor="middle" font-weight="700">ZERO-DEP NODE CLI</text>
+  <text x="88" y="210" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="68" fill="#e6edf3" font-weight="800">mcp-probe v0.1.2</text>
+  <text x="88" y="272" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="30" fill="#8b949e">MCP Server Token-Budget Auditor &amp; Pre-Trust Security Linter</text>
+  <rect x="88" y="325" width="1024" height="72" rx="10" fill="#090c10" stroke="#30363d" stroke-width="1.5"/>
+  <text x="114" y="370" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" fill="#3fb950">$ npx mcp-probe inspect &lt;server&gt; --budget 4000 --strict --sarif</text>
+  <text x="88" y="468" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="22" fill="#e6edf3">✓ Context-window token tax per tool</text>
+  <text x="560" y="468" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="22" fill="#e6edf3">✓ Nested inputSchema prompt-injection lint</text>
+  <text x="88" y="516" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="22" fill="#e6edf3">✓ Shadow MCP config &amp; secret scanner</text>
+  <text x="560" y="516" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif" font-size="22" fill="#58a6ff">themoonlightlabs.github.io/mcp-probe/</text>
+</svg>
