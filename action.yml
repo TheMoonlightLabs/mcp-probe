@@ -1,0 +1,35 @@
+name: 'mcp-probe'
+description: 'Audit MCP servers for context-window token bloat, prompt injections, destructive tools, and Shadow MCP configs (SARIF 2.1.0).'
+inputs:
+  command:
+    description: 'Subcommand: inspect or config'
+    required: false
+    default: 'config'
+  target:
+    description: 'URL, stdio command, or config path'
+    required: false
+    default: ''
+  budget:
+    description: 'Max token budget per server'
+    required: false
+    default: '4000'
+  sarif:
+    description: 'Output SARIF 2.1.0 JSON'
+    required: false
+    default: 'false'
+  strict:
+    description: 'Fail CI on warnings/errors'
+    required: false
+    default: 'true'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run mcp-probe
+      shell: bash
+      run: |
+        ARGS="${{ inputs.command }}"
+        if [ -n "${{ inputs.target }}" ]; then ARGS="$ARGS ${{ inputs.target }}"; fi
+        ARGS="$ARGS --budget ${{ inputs.budget }}"
+        if [ "${{ inputs.sarif }}" = "true" ]; then ARGS="$ARGS --sarif"; fi
+        if [ "${{ inputs.strict }}" = "true" ]; then ARGS="$ARGS --strict"; fi
+        node "${{ github.action_path }}/bin/mcp-probe.mjs" $ARGS
