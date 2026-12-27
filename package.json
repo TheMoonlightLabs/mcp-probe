@@ -1,7 +1,21 @@
 {
   "name": "mcp-probe",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Zero-dependency MCP server inspector, token-budget auditor, and pre-trust security linter CLI.",
+  "homepage": "https://themoonlightlabs.github.io/mcp-probe/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheMoonlightLabs/mcp-probe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TheMoonlightLabs/mcp-probe/issues"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "SKILL.md"
+  ],
   "type": "module",
   "bin": {
     "mcp-probe": "./bin/mcp-probe.mjs"
