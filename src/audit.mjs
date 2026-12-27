@@ -15,6 +15,18 @@ export function estimateTokens(obj) {
   return Math.ceil(str.length / 4);
 }
 
+function collectSchemaStrings(schema, out = []) {
+  if (!schema || typeof schema !== 'object') return out;
+  if (typeof schema.description === 'string') out.push(schema.description);
+  if (typeof schema.title === 'string') out.push(schema.title);
+  if (typeof schema.default === 'string') out.push(schema.default);
+  if (schema.properties && typeof schema.properties === 'object') {
+    for (const val of Object.values(schema.properties)) collectSchemaStrings(val, out);
+  }
+  if (schema.items) collectSchemaStrings(schema.items, out);
+  return out;
+}
+
 export function auditTools(tools = [], opts = {}) {
   const maxServerTokens = opts.budget ?? 4000;
   const maxToolTokens = opts.maxToolTokens ?? 400;
@@ -58,8 +70,9 @@ export function auditTools(tools = [], opts = {}) {
       });
     }
 
+    const textToScan = [name, desc, ...collectSchemaStrings(schema)];
     for (const pat of INJECTION_PATTERNS) {
-      if (pat.re.test(desc) || pat.re.test(name)) {
+      if (textToScan.some((t) => pat.re.test(t))) {
         findings.push({
           ruleId: pat.id,
           severity: 'error',
